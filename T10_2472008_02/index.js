@@ -72,9 +72,6 @@ const controls = new OrbitControls(cam, renderer.domElement)
 
 // Animasikan untuk berputar terhadap sumbu Y
 function animate() {
-    //circTopMesh.rotation.y += 0.01;
-    //circMidMesh.rotation.y += 0.01;
-    //circBotMesh.rotation.y += 0.01;
     box.rotation.y += 0.005;
     box.rotation.z += 0.005;
 
