@@ -52,6 +52,7 @@ const box = new THREE.Mesh(geometry, materials);
 scene.add(box);
 
 // lighting configuration for lambert material
+// USER
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.1); // params: color, intensity
 
 const pointLight1 = new THREE.PointLight(0xffffff, 5, 5); // params: color, intensity, distance
@@ -60,7 +61,7 @@ pointLight1.position.set(1.5, 1.5, 2);
 const pointLight2 = new THREE.PointLight(0xffffff, 5, 5); // params: color, intensity, distance
 pointLight2.position.set(-1.5, -1.5, -2);
 
-// AI FIX - sepertinya masih ada yang kurang atau ada kesalahan karena di scene masih blank hitam saja --> Penyebab layar masih hitam adalah ambientLight dan pointLight sudah dibuat di baris 49 tetapi belum ditambahkan ke scene
+// AI FIX - sepertinya masih ada yang kurang atau ada kesalahan karena di scene masih blank hitam saja --> Penyebab layar masih hitam adalah ambientLight dan pointLight sudah dibuat di baris 54 tetapi belum ditambahkan ke scene
 scene.add(ambientLight);
 scene.add(pointLight1);
 scene.add(pointLight2);
@@ -77,6 +78,7 @@ function animate() {
     box.rotation.y += 0.005;
     box.rotation.z += 0.005;
 
+    // for the orbit control
     controls.update();
 
     renderer.render(scene, cam);
