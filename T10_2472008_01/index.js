@@ -22,59 +22,58 @@ document.body.appendChild(renderer.domElement);
 // ===============================================
 // 3D Drawing goes here
 // ===============================================
-// Menggambar kemasan susu piramida menggunakan THREE.TetrahedronGeometr()
-const susu = {
-    geo: new THREE.TetrahedronGeometry(),
-    mat: new THREE.MeshBasicMaterial
-}
+// load texture
+const loader = new THREE.TextureLoader();
+const giziTex = loader.load('img_piramida/gizi.png');
+const komposisiTex = loader.load('img_piramida/komposisi.png');
+const merekTex = loader.load('img_piramida/merek.png');
+const simpanTex = loader.load('img_piramida/simpan.png');
 
-// Es krim spehere ada 3 biji
-// AI FIX - ini emang bisa dalem struct tuh manggil variabel di dalem struct dirinya sendiri? biar dapetin variabel dari dalem struktur dirinya sendiri gimana sih? --> Tidak bisa. Harus bikin mesh-nya di luar struct.
-const circTop = {
-    geo: new THREE.SphereGeometry(0.2, 32, 16), // params: radius, widthSegments, heightSegments
-    mat: new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: false }),
-}
-const circTopMesh = new THREE.Mesh(circTop.geo, circTop.mat);
+// material for each vertexes
+const giziMat = new THREE.MeshBasicMaterial({ map: giziTex });
+const komposisiMat = new THREE.MeshBasicMaterial({ map: komposisiTex });
+const merekMat = new THREE.MeshBasicMaterial({ map: merekTex });
+const simpanMat = new THREE.MeshBasicMaterial({ map: simpanTex });
 
-const circMid = {
-    geo: new THREE.SphereGeometry(0.5, 32, 16),
-    mat: new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: false }),
-}
-const circMidMesh = new THREE.Mesh(circMid.geo, circMid.mat)
-
-const circBot = {
-    geo: new THREE.SphereGeometry(0.6, 32, 16),
-    mat: new THREE.MeshBasicMaterial({ color: 0xffdddd, wireframe: false }),
-}
-const circBotMesh = new THREE.Mesh(circBot.geo, circBot.mat)
-
-// cone es krim dari cone biasa tapi dibalik
-const cone = {
-    geo: new THREE.ConeGeometry(0.55, 1.5, 32), // params: radius, height, radialSegments
-    mat: new THREE.MeshBasicMaterial({ color: 0xbd9d59, wireframe: false }),
-}
-const coneMesh = new THREE.Mesh(cone.geo, cone.mat)
-
-// atur posisi tiap mesh-nya
+// geometry piramida
+// OTHER - https://threejs.org/docs/#TetrahedronGeometry
+const geometry = new THREE.TetrahedronGeometry().toNonIndexed();
 // USER
-circTopMesh.position.y = 1.3;
-circMidMesh.position.y = 0.7;
-circBotMesh.position.y = 0.2;
-coneMesh.position.y = -0.80;
-coneMesh.rotation.x = 3.14
+const materials = [giziMat, komposisiMat, merekMat, simpanMat];
 
-// add to scene
-scene.add(circTopMesh);
-scene.add(circMidMesh);
-scene.add(circBotMesh);
-scene.add(coneMesh);
+// inpt manual UV coordinates with Float32Array
+geometry.setAttribute(
+    "uv",
+    new THREE.BufferAttribute(
+        new Float32Array([
+            0, 0, 1, 0, 0, 1,
+            0, 0, 1, 0, 0, 1,
+            0, 0, 1, 0, 0, 1,
+            0, 0, 1, 0, 0, 1,
+        ]),
+        2
+    )
+);
+
+// group each pyramid side
+geometry.clearGroups();
+geometry.addGroup(0, 3, 0);
+geometry.addGroup(3, 3, 1);
+geometry.addGroup(6, 3, 2);
+geometry.addGroup(9, 3, 3);
+
+// create mesh and add to scene
+// OTHER - https://threejs.org/docs/#TetrahedronGeometry
+const tetrahedron = new THREE.Mesh(geometry, materials);
+scene.add(tetrahedron);
 
 // Animasikan untuk berputar terhadap sumbu Y
+// USER
 function animate() {
-    circTopMesh.rotation.y += 0.01;
-    circMidMesh.rotation.y += 0.01;
-    circBotMesh.rotation.y += 0.01;
-    coneMesh.rotation.y += 0.01;
+    //circTopMesh.rotation.y += 0.01;
+    //circMidMesh.rotation.y += 0.01;
+    //circBotMesh.rotation.y += 0.01;
+    tetrahedron.rotation.y += 0.01;
 
     renderer.render(scene, cam);
     requestAnimationFrame(animate);
